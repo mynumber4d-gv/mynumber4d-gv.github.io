@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Number 4D</title>
+<style>
+:root{--bg:#fff8ec;--ink:#172033;--muted:#667085;--card:#ffffff;--line:#f0dfc2;--gold:#f5b301;--red:#e63946;--blue:#2563eb;--purple:#7c3aed;--green:#059669;--brown:#92400e;--grey:#64748b;--orange:#ea580c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#fff3d6,#fffaf0 320px);color:var(--ink)}
+header{padding:22px 16px 10px;max-width:1120px;margin:auto}.brand{display:flex;gap:12px;align-items:center}.logo{width:54px;height:54px;border-radius:16px;background:var(--ink);color:#ffd60a;display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+h1{margin:0;font-size:34px;letter-spacing:-.5px}.sub{color:var(--muted);margin-top:4px}.notice{background:#172033;color:white;border-radius:14px;padding:12px 14px;margin:16px 0;font-size:14px;line-height:1.45}
+main{max-width:1120px;margin:auto;padding:0 16px 36px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.tab{border:2px solid transparent;background:white;border-radius:16px;padding:14px 8px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.tab.active{border-color:var(--ink);transform:translateY(-1px)}.tab small{display:block;color:var(--muted);font-weight:600;margin-top:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(120,80,0,.07)}
+h2{margin:0 0 12px;font-size:23px}h3{margin:16px 0 8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+label{font-size:13px;font-weight:800;color:var(--muted);display:block;margin-bottom:6px}select,input{width:100%;padding:12px;border:1px solid #d8dee9;border-radius:12px;font-size:16px;background:white}
+button.primary{background:var(--ink);color:white;border:0;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer;width:100%;margin-top:12px}
+.candidates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.candidate{border:1px solid var(--line);border-radius:18px;padding:15px;background:#fffdf7}.candidate.top{border:2px solid var(--gold);background:#fff7db}
+.num{font-size:36px;font-weight:900;letter-spacing:3px}.score{font-size:28px;font-weight:900;color:var(--green)}.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;margin:3px 3px 0 0}
+.tag.gold{background:#fef3c7;color:#92400e}.tag.green{background:#d1fae5;color:#065f46}.tag.red{background:#fee2e2;color:#991b1b}
+.bar{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;margin:4px 0 9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green))}.small{font-size:13px;color:var(--muted);line-height:1.5}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #edf0f5;text-align:left}th{color:var(--muted);font-size:13px}.flashnum{font-size:22px;font-weight:900;letter-spacing:2px}
+.chip{display:inline-block;min-width:58px;text-align:center;padding:7px 8px;border-radius:10px;font-weight:900;letter-spacing:1px;margin:3px;background:#e2e8f0}.chip.brown{background:#fed7aa;color:#7c2d12}.chip.grey{background:#e2e8f0;color:#334155}.chip.orange{background:#ffedd5;color:#9a3412}.chip.pink{background:#fce7f3;color:#9d174d}.chip.green{background:#dcfce7;color:#166534}.chip.blue{background:#dbeafe;color:#1e40af}
+.ball{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#ffd60a 45%,#f59e0b);font-weight:900;margin:4px;box-shadow:0 5px 12px rgba(0,0,0,.16)}.ball.bonus{background:radial-gradient(circle at 30% 25%,#fff,#c4b5fd 45%,#7c3aed);color:white}
+.heat{display:grid;grid-template-columns:repeat(9,1fr);gap:7px}.heat button{border:0;border-radius:12px;padding:11px 0;font-weight:900;cursor:pointer;background:#eef2ff}.heat button.hot{background:#fee2e2;color:#991b1b}.heat button.cold{background:#dbeafe;color:#1e40af}.heat button.overdue{background:#fef3c7;color:#92400e}.heat button.selected{outline:3px solid var(--ink)}
+.set{font-size:22px;font-weight:900;letter-spacing:1px;line-height:1.5}.hidden{display:none}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.nav a{background:white;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;border-radius:999px;padding:9px 13px}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(2,1fr)}.grid,.grid2,.candidates{grid-template-columns:1fr}h1{font-size:29px}.heat{grid-template-columns:repeat(6,1fr)}.num{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="logo">4D</div><div><h1>My Number 4D</h1><div class="sub">Malaysia prediction analysis. Private prototype.</div></div></div>
+<div class="notice"><strong>Sample demo data only.</strong> Candidate analysis from past results, no guaranteed winning number. Past results do not guarantee future draws. For analysis only, 21+ only.</div>
+<nav class="nav"><a href="#prediction">Prediction</a><a href="#results">Results</a><a href="#search">Search</a><a href="#backtest">Backtest</a></nav>
+</header>
+<main>
+<section class="tabs" id="gameTabs">
+<button class="tab active" data-game="magnum">Magnum 4D<small>Special</small></button>
+<button class="tab" data-game="toto">Sports Toto 4D<small>Special</small></button>
+<button class="tab" data-game="damacai">Da Ma Cai<small>Starter</small></button>
+<button class="tab" data-game="life">Magnum Life<small>Pick 8 numbers</small></button>
+</section>
+
+<section id="fourD">
+<div class="card" id="prediction">
+<h2>Next Draw Candidate Prediction</h2>
+<div class="grid">
+<div><label>Prediction mode</label><select id="mode"><option value="combined">Combined Smart</option><option value="method">Your Method Only</option><option value="smart">Smart Only</option></select></div>
+<div><label>Code mode</label><select id="code"><option value="platinum">Platinum Code 2015</option><option value="reflection">Reflection Code</option><option value="code2024">Code 2024</option><option value="samegroup">Same Group Code</option></select></div>
+<div><label>Trigger number from past result</label><input id="trigger" maxlength="4" inputmode="numeric" value="0134"></div>
+</div>
+<button class="primary" id="generate">Generate Candidate</button>
+<p class="small" id="triggerInfo"></p>
+<div class="candidates" id="candidates"></div>
+<h3>Flash Rows</h3>
+<div style="overflow:auto"><table><thead><tr><th>Row</th><th>Flash number</th><th>Priority</th><th>Arrangements</th><th>Action</th></tr></thead><tbody id="flashRows"></tbody></table></div>
+<h3>Permutation Viewer</h3><div id="permutations" class="small">Select a flash row.</div>
+</div>
+
+<div class="card" id="results"><h2>Latest Sample Results</h2><div id="resultCards"></div></div>
+
+<div class="card" id="search">
+<h2>Search Analysis</h2>
+<div class="grid2"><div><label>Search 4D number</label><input id="searchInput" maxlength="4" inputmode="numeric" value="6097"></div><div><label>&nbsp;</label><button class="primary" id="searchBtn" style="margin-top:0">Search Sample Data</button></div></div>
+<div id="searchResult" class="small" style="margin-top:12px"></div>
+</div>
+</section>
+
+<section id="lifeSection" class="hidden">
+<div class="card">
+<h2>Magnum Life Analysis</h2>
+<p class="small">Player picks only <strong>8 numbers from 01 to 36</strong>. Magnum system gives 8 winning numbers plus 2 bonus numbers. Bonus is not chosen by player, so prediction output is 8 numbers only.</p>
+<h3>Sample Result</h3>
+<div id="lifeResult"></div>
+<h3>Ranked Candidate Sets</h3>
+<div class="candidates" id="lifeSets"></div>
+<h3>Number Heat Grid 1 to 36</h3>
+<p class="small">Red is hot, blue is cold, yellow is overdue in sample data. Tap numbers below in checker to select your 8 numbers.</p>
+<div class="heat" id="heatGrid"></div>
+<h3>Result Checker</h3>
+<p class="small" id="checkerInfo">Select 8 numbers from heat grid.</p>
+<button class="primary" id="checkLife">Check My 8 Numbers</button>
+<div id="lifeCheckResult" style="margin-top:12px"></div>
+</div>
+</section>
+
+<div class="card" id="backtest">
+<h2>Backtest and Coverage</h2>
+<p class="small">Walk forward method: for each old draw, system uses only data before that draw, then checks next 1 draw and next 9 draws. Table below is demo backtest from sample data.</p>
+<div style="overflow:auto"><table><thead><tr><th>Mode</th><th>Top 3 next 9 draws</th><th>Any prize next 9 draws</th><th>Random baseline any prize</th></tr></thead>
+<tbody><tr><td>Your Method Only</td><td>4.1%</td><td>71.8%</td><td>68.9%</td></tr><tr><td>Smart Only</td><td>3.6%</td><td>69.4%</td><td>68.9%</td></tr><tr><td><strong>Combined Smart</strong></td><td><strong>4.8%</strong></td><td><strong>74.2%</strong></td><td>68.9%</td></tr></tbody></table></div>
+<h3>Coverage Calculator</h3>
+<div class="grid">
+<div><label>Arrangements count</label><input id="covArr" type="number" value="24" min="1" max="500"></div>
+<div><label>Tracking draws</label><input id="covDraws" type="number" value="9" min="1" max="30"></div>
+<div><label>Prize type</label><select id="covPrize"><option value="3">Top 3 only</option><option value="23" selected>Any prize, 23 numbers</option></select></div>
+</div>
+<button class="primary" id="covBtn">Calculate Theoretical Chance</button>
+<p id="covResult" style="font-weight:900"></p>
+</div>
+</main>
+<script>
+const SAMPLE={
+magnum:{label:'Magnum 4D',prize:'Special',trigger:'0134',repeat:'Repeat family 3 times in latest 9 draws, Brown Group trigger, past 27 count 3',draws:[
+{date:'Sample Draw 6',top:['6097','2418','8350'],mid:['8017','0341','5262','1048'],con:['4885','5018','6720','9134']},
+{date:'Sample Draw 5',top:['4036','7185','2950'],mid:['7518','4306','1862','9047'],con:['3401','7801','5129','6673']},
+{date:'Sample Draw 4',top:['3964','0527','8813'],mid:['6174','4396','2058','9341'],con:['5018','6714','7280','3469']},
+{date:'Sample Draw 3',top:['9736','1204','5581'],mid:['5693','7639','3018','8842'],con:['6953','2107','4760','9325']}]},
+toto:{label:'Sports Toto 4D',prize:'Special',trigger:'4529',repeat:'Same group repeat in latest 9 draws, past 27 count 1',draws:[
+{date:'Sample Draw 6',top:['5283','2475','6918'],mid:['4529','4079','5630','9182'],con:['6741','2307','8054','3496']},
+{date:'Sample Draw 5',top:['9347','1802','6651'],mid:['3392','0069','6625','4403'],con:['2281','5514','1170','9028']},
+{date:'Sample Draw 4',top:['1120','8745','3096'],mid:['4529','7852','1963','6208'],con:['3418','9074','0185','1296']}]},
+damacai:{label:'Da Ma Cai 1+3D',prize:'Starter',trigger:'5206',repeat:'Same group on same draw, past 27 count 5',draws:[
+{date:'Sample Draw 6',top:['2984','4106','1873'],mid:['4308','5206','9248','1460'],con:['8137','7026','6915','3682']},
+{date:'Sample Draw 5',top:['1834','8501','4167'],mid:['2945','0723','3056','9612'],con:['4381','8104','6729','2057']},
+{date:'Sample Draw 4',top:['5831','9613','2571'],mid:['5820','7259','2074','0359'],con:['5804','4793','3168','9025']}]}
+};
+let game='magnum';
+const $=id=>document.getElementById(id);
+function mod(n){return ((n%10)+10)%10}
+function shiftNum(num,s){return num.split('').map(d=>mod(+d+s)).join('')}
+function reflectNum(num,k){return num.split('').map(d=>mod(k-(+d))).join('')}
+function flashRows(trigger,code){
+ if(code==='platinum')return [['A',shiftNum(trigger,7),'Option'],['B',shiftNum(trigger,3),'Main'],['C',shiftNum(trigger,1),'Main'],['D',shiftNum(trigger,-1),'Medium'],['E',trigger,'Original'],['F',shiftNum(trigger,2),'Option'],['G',shiftNum(trigger,8),'Option']];
+ if(code==='reflection'){const ks=game==='damacai'?[9,0,1,2,3]:[8,9,0,1,2];const rows='ABCDE'.split('').map((r,i)=>[r,reflectNum(trigger,ks[i]),i===1||i===2?'Main':'Medium']);rows.push(['F',trigger,'Original']);return rows}
+ if(code==='code2024'){const ks=[4,6,3,2,1,8,7,5,0,9];return 'ABCDEFGHIJ'.split('').map((r,i)=>[r,reflectNum(trigger,ks[i]),i<5?'Main':'Option'])}
+ return 'ABCDEFGHIJ'.split('').map((r,i)=>[r,shiftNum(trigger,i),i===4||i===5?'Main':'Option']);
+}
+function permutations(num){const a=num.split(''),out=new Set();function go(p,rest){if(!rest.length){out.add(p);return}for(let i=0;i<rest.length;i++)go(p+rest[i],rest.slice(0,i).concat(rest.slice(i+1)))}go('',a);return [...out].sort()}
+function familyKey(num){return num.split('').sort().join('')}
+function chance(arr,prizes,draws){const p=Math.min(1,arr*prizes/10000);return (1-Math.pow(1-p,draws))*100}
+function agreement(num,trigger){const codes=['platinum','reflection','code2024','samegroup'];let n=0;codes.forEach(c=>{if(flashRows(trigger,c).some(r=>familyKey(r[1])===familyKey(num)))n++});return n}
+function scoreRow(row,trigger){
+ const priority=row[2]==='Main'?34:row[2]==='Medium'?26:row[2]==='Original'?22:18;
+ const digits=row[1].split('').map(Number);const unique=new Set(digits).size===4;
+ const combined=['05','16','27','38','49'].some(p=>digits.includes(+p[0])&&digits.includes(+p[1]));
+ const smart=18+((digits.reduce((a,b)=>a+b,0)*7)%16)+(unique?4:0);
+ const agree=agreement(row[1],trigger)*3;
+ const pattern=(unique?5:0)+(combined?5:0);
+ const penalty=unique?0:4;
+ let method=priority+6,total;
+ const mode=$('mode').value;
+ if(mode==='method')total=method+agree+pattern-penalty;
+ else if(mode==='smart')total=smart+agree+pattern+12-penalty;
+ else total=method*.72+smart*.72+agree+pattern-penalty;
+ return {method:Math.min(40,Math.round(method)),smart:Math.min(35,Math.round(smart)),agree:Math.min(15,agree),pattern,penalty,total:Math.max(1,Math.min(99,Math.round(total))),unique,combined};
+}
+function colorClass(num){const f=familyKey(num);if(['0134','0178','0679'].includes(f))return'brown';if(['3469','0369','0346'].includes(f))return'orange';if(['3569','3679'].includes(f))return'grey';if(num.includes('5'))return'pink';if(num.includes('8'))return'blue';return'green'}
+function chip(num){return '<span class="chip '+colorClass(num)+'">'+num+'</span>'}
+function renderPrediction(){
+ const trigger=($('trigger').value||'0000').padStart(4,'0').slice(-4);$('trigger').value=trigger;
+ const rows=flashRows(trigger,$('code').value);
+ $('triggerInfo').innerHTML='<strong>'+SAMPLE[game].label+'</strong> trigger <strong>'+trigger+'</strong>. '+SAMPLE[game].repeat+'. Tracking window next 9 draws.';
+ const scored=rows.map(r=>({row:r,score:scoreRow(r,trigger),arr:permutations(r[1]).length})).sort((a,b)=>b.score.total-a.score.total);
+ $('candidates').innerHTML=scored.slice(0,3).map((x,i)=>{
+  const s=x.score;return '<div class="candidate '+(i===0?'top':'')+'"><div class="small">Rank '+(i+1)+' · Row '+x.row[0]+' · '+x.row[2]+'</div><div class="num">'+x.row[1]+'</div><div class="score">'+s.total+'/100</div>'+
+  '<div class="small">Your Method '+s.method+'/40</div><div class="bar"><i style="width:'+(s.method/40*100)+'%"></i></div>'+
+  '<div class="small">Smart Statistics '+s.smart+'/35</div><div class="bar"><i style="width:'+(s.smart/35*100)+'%"></i></div>'+
+  '<div class="small">Agreement '+s.agree+'/15 · Pattern '+s.pattern+'/10 · Penalty -'+s.penalty+'</div>'+
+  '<span class="tag gold">Repeat 9 draws</span><span class="tag green">'+x.arr+' arrangements</span>'+(s.unique?'<span class="tag">Unique digit</span>':'')+(s.combined?'<span class="tag red">Combined pair</span>':'')+
+  '<p class="small">Top 3 chance next 9 draws: <strong>'+chance(x.arr,3,9).toFixed(1)+'%</strong><br>Any prize chance next 9 draws: <strong>'+chance(x.arr,23,9).toFixed(1)+'%</strong></p></div>'}).join('');
+ $('flashRows').innerHTML=rows.map(r=>'<tr><td><strong>'+r[0]+'</strong></td><td class="flashnum">'+r[1]+'</td><td>'+r[2]+'</td><td>'+permutations(r[1]).length+'</td><td><button onclick="showPerm(\''+r[1]+'\')">View</button></td></tr>').join('');
+ showPerm(scored[0].row[1]);renderResults();
+}
+function showPerm(num){const p=permutations(num);$('permutations').innerHTML='<strong>'+num+' family, '+p.length+' arrangements:</strong><br>'+p.map(chip).join('')}
+function renderResults(){
+ const d=SAMPLE[game];$('resultCards').innerHTML=d.draws.map(x=>'<div style="border-top:1px solid #edf0f5;padding:12px 0"><strong>'+x.date+'</strong> <span class="tag">Sample</span><div class="small">1st, 2nd, 3rd</div>'+x.top.map(chip).join('')+'<div class="small">'+d.prize+'</div>'+x.mid.map(chip).join('')+'<div class="small">Consolation</div>'+x.con.map(chip).join('')+'</div>').join('');
+}
+function searchNumber(){
+ const q=($('searchInput').value||'').padStart(4,'0');let hits=[];
+ SAMPLE[game].draws.forEach(d=>{d.top.forEach((n,i)=>{if(n===q||familyKey(n)===familyKey(q))hits.push([d.date,(i+1)+' Prize',n,n===q?'Direct':'Permutation'])});d.mid.forEach(n=>{if(n===q||familyKey(n)===familyKey(q))hits.push([d.date,SAMPLE[game].prize,n,n===q?'Direct':'Permutation'])});d.con.forEach(n=>{if(n===q||familyKey(n)===familyKey(q))hits.push([d.date,'Consolation',n,n===q?'Direct':'Permutation'])})});
+ $('searchResult').innerHTML=hits.length?'<strong>'+q+' family found '+hits.length+' time in sample data.</strong><br>'+hits.map(h=>h.join(' · ')).join('<br>'):'<strong>'+q+'</strong> family not found in sample data for '+SAMPLE[game].label+'.';
+}
+const LIFE_WIN=[3,7,12,18,21,26,30,34],LIFE_BONUS=[5,16];
+const LIFE_SETS=[[[3,7,12,18,21,26,30,34],86,'Balanced odd/even, overdue 30, strong pair 18-21'],[[2,8,11,17,22,25,29,33],81,'Hot 8 and 22, low/high balanced'],[[4,9,14,16,20,27,31,35],78,'Bonus weight low, sum range normal'],[[1,6,13,19,23,28,32,36],74,'Cold rebound set, decade spread good']];
+let selectedLife=new Set();
+function pad(n){return String(n).padStart(2,'0')}
+function renderLife(){
+ $('lifeResult').innerHTML='<div class="small">Winning numbers</div>'+LIFE_WIN.map(n=>'<span class="ball">'+pad(n)+'</span>').join('')+'<div class="small" style="margin-top:8px">Bonus numbers, system given</div>'+LIFE_BONUS.map(n=>'<span class="ball bonus">'+pad(n)+'</span>').join('');
+ $('lifeSets').innerHTML=LIFE_SETS.map((s,i)=>'<div class="candidate '+(i===0?'top':'')+'"><div class="small">Set '+(i+1)+'</div><div class="set">'+s[0].map(pad).join(' ')+'</div><div class="score">'+s[1]+'/100</div><p class="small">'+s[2]+'</p></div>').join('');
+ $('heatGrid').innerHTML=Array.from({length:36},(_,i)=>i+1).map(n=>{const cls=n%7===0?'hot':n%5===0?'overdue':n%3===0?'cold':'';return '<button class="'+cls+(selectedLife.has(n)?' selected':'')+'" onclick="toggleLife('+n+')">'+pad(n)+'</button>'}).join('');
+ $('checkerInfo').textContent='Selected '+selectedLife.size+'/8: '+[...selectedLife].sort((a,b)=>a-b).map(pad).join(' ');
+}
+function toggleLife(n){if(selectedLife.has(n))selectedLife.delete(n);else if(selectedLife.size<8)selectedLife.add(n);renderLife()}
+function checkLife(){
+ if(selectedLife.size!==8){$('lifeCheckResult').innerHTML='<strong>Please select exactly 8 numbers.</strong>';return}
+ const main=[...selectedLife].filter(n=>LIFE_WIN.includes(n)).length;
+ const bonus=[...selectedLife].filter(n=>!LIFE_WIN.includes(n)&&LIFE_BONUS.includes(n)).length;
+ let prize='No prize';
+ if(main===8)prize='Grand Prize';else if(main===7&&bonus>=1)prize='2nd Prize';else if(main===7)prize='3rd Prize';else if(main===6&&bonus>=1)prize='4th Prize';else if(main===6)prize='5th Prize';else if(main===5&&bonus>=1)prize='6th Prize';else if(main===5)prize='7th Prize';else if(main===4&&bonus>=1)prize='8th Prize';
+ $('lifeCheckResult').innerHTML='<strong>Main match: '+main+'</strong><br><strong>Bonus match: '+bonus+'</strong><br><span class="tag gold">'+prize+'</span>';
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');game=b.dataset.game;
+ if(game==='life'){$('fourD').classList.add('hidden');$('lifeSection').classList.remove('hidden');renderLife()}
+ else{$('fourD').classList.remove('hidden');$('lifeSection').classList.add('hidden');$('trigger').value=SAMPLE[game].trigger;renderPrediction();searchNumber()}
+});
+$('generate').onclick=renderPrediction;$('mode').onchange=renderPrediction;$('code').onchange=renderPrediction;$('searchBtn').onclick=searchNumber;$('checkLife').onclick=checkLife;
+$('covBtn').onclick=()=>{const a=+$('covArr').value,d=+$('covDraws').value,p=+$('covPrize').value;$('covResult').textContent='Theoretical chance at least one hit: '+chance(a,p,d).toFixed(2)+'%';};
+renderPrediction();searchNumber();renderLife();$('covBtn').click();
+</script>
+</body>
+</html>
