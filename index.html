@@ -1,393 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Number 4D</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4D Intelligence — Straight Number Tracker</title>
 <style>
-:root{--bg:#fff8ec;--ink:#172033;--muted:#667085;--card:#fff;--line:#f0dfc2;--gold:#f5b301;--green:#059669;--red:#e63946}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#fff3d6,#fffaf0 320px);color:var(--ink)}
-header,main{max-width:1120px;margin:auto;padding-left:16px;padding-right:16px}header{padding-top:22px}main{padding-bottom:36px}
-.brand{display:flex;gap:12px;align-items:center}.logo{width:54px;height:54px;border-radius:16px;background:var(--ink);color:#ffd60a;display:grid;place-items:center;font-weight:900;font-size:22px}
-h1{margin:0;font-size:34px}.sub,.small{color:var(--muted);line-height:1.5}.small{font-size:13px}
-.notice{background:#172033;color:#fff;border-radius:14px;padding:12px 14px;margin:16px 0;font-size:14px;line-height:1.45}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.nav a{background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;border-radius:999px;padding:9px 13px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.tab{border:2px solid transparent;background:#fff;border-radius:16px;padding:14px 8px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.tab.active{border-color:var(--ink)}.tab small{display:block;color:var(--muted);margin-top:3px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(120,80,0,.07)}
-h2{margin:0 0 12px;font-size:23px}h3{margin:18px 0 8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-label{font-size:13px;font-weight:800;color:var(--muted);display:block;margin-bottom:6px}select,input{width:100%;padding:12px;border:1px solid #d8dee9;border-radius:12px;font-size:16px;background:#fff}
-button.primary{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer;width:100%;margin-top:12px}
-.candidates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.candidate{border:1px solid var(--line);border-radius:18px;padding:15px;background:#fffdf7}.candidate.top{border:2px solid var(--gold);background:#fff7db}
-.num{font-size:36px;font-weight:900;letter-spacing:3px}.score{font-size:28px;font-weight:900;color:var(--green)}
-.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;margin:3px 3px 0 0}.tag.gold{background:#fef3c7;color:#92400e}.tag.green{background:#d1fae5;color:#065f46}.tag.red{background:#fee2e2;color:#991b1b}
-.bar{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;margin:4px 0 9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green))}
-table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #edf0f5;text-align:left}th{color:var(--muted);font-size:13px}.flashnum{font-size:22px;font-weight:900;letter-spacing:2px}
-.chip{display:inline-block;min-width:58px;text-align:center;padding:7px 8px;border-radius:10px;font-weight:900;letter-spacing:1px;margin:3px;background:#e2e8f0}.chip.top3{background:#fef3c7;color:#92400e}.chip.mid{background:#dbeafe;color:#1e40af}.chip.con{background:#e2e8f0;color:#334155}
-.triggerBtn{border:1px solid var(--line);background:#fffdf7;border-radius:14px;padding:10px 12px;margin:4px;cursor:pointer;text-align:left}.triggerBtn b{font-size:20px;letter-spacing:2px}
-.ball{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#ffd60a 45%,#f59e0b);font-weight:900;margin:4px}.ball.bonus{background:radial-gradient(circle at 30% 25%,#fff,#c4b5fd 45%,#7c3aed);color:#fff}
-.heat{display:grid;grid-template-columns:repeat(9,1fr);gap:7px}.heat button{border:0;border-radius:12px;padding:11px 0;font-weight:900;cursor:pointer;background:#eef2ff}.heat button.hot{background:#fee2e2;color:#991b1b}.heat button.cold{background:#dbeafe;color:#1e40af}.heat button.overdue{background:#fef3c7;color:#92400e}.heat button.selected{outline:3px solid var(--ink)}
-.set{font-size:22px;font-weight:900;letter-spacing:1px;line-height:1.5}.hidden{display:none}
-@media(max-width:760px){.tabs{grid-template-columns:repeat(2,1fr)}.grid,.grid2,.candidates{grid-template-columns:1fr}h1{font-size:29px}.heat{grid-template-columns:repeat(6,1fr)}}
-</style>
-</head>
-<body>
-<header>
-<div class="brand"><div class="logo">4D</div><div><h1>My Number 4D</h1><div class="sub">Malaysia prediction analysis. Private prototype v2, real past results.</div></div></div>
-<div class="notice"><strong>Real data:</strong> latest 27 draws for each game, latest completed draw 20 Dec 2026. Candidate analysis only, no guaranteed winning number. Past results do not guarantee future draws. 21+ only.</div>
-<nav class="nav"><a href="#prediction">Prediction</a><a href="#results">Results</a><a href="#search">Search</a><a href="#backtest">Backtest</a></nav>
-</header>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#192238;font:15px system-ui,Arial}header{background:#14213d;color:white;padding:22px max(18px,calc((100% - 960px)/2))}header h1{margin:0}header p{margin:5px 0;color:#cbd5e1}main{max-width:960px;margin:22px auto;padding:0 14px}.card{background:white;border:1px solid #e1e6ef;border-radius:13px;padding:18px;margin-bottom:15px}h2{font-size:18px;margin:0 0 12px}.muted{color:#68758c}.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{border:0;border-radius:8px;padding:10px 14px;background:#e9eef9;color:#26385f;font-weight:650;cursor:pointer}button.active,.primary{background:#3157d5;color:white}.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.num{display:flex;align-items:center;gap:9px;border:1px solid #e3e8f0;padding:8px;border-radius:8px}.num b{color:#718096;width:22px}.num input,input,select{width:100%;padding:10px;border:1px solid #cbd3e1;border-radius:8px;font:inherit}.num input{font-weight:700;letter-spacing:2px}.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.rule{background:#f5f7fb;padding:10px;border-radius:8px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}label{font-size:13px;font-weight:650;display:block;margin-bottom:5px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #e5e9f0}th{font-size:12px;color:#68758c}.good{color:#087a50;font-weight:700}.bad{color:#b42318;font-weight:700}.pill{border-radius:20px;padding:3px 8px;background:#e8f6ef;color:#087a50;font-weight:700;font-size:12px}footer{text-align:center;color:#68758c;font-size:12px;padding:12px}@media(max-width:600px){.nums,.rules,.formgrid{grid-template-columns:1fr}header{padding:20px}}
+</style></head><body>
+<header><h1>4D Intelligence</h1><p>Straight-number prediction and exact-match tracker</p></header>
 <main>
-<section class="tabs">
-<button class="tab active" data-game="magnum">Magnum 4D<small>Special</small></button>
-<button class="tab" data-game="toto">Sports Toto 4D<small>Special</small></button>
-<button class="tab" data-game="damacai">Da Ma Cai<small>Starter</small></button>
-<button class="tab" data-game="life">Magnum Life<small>Pick 8 numbers</small></button>
-</section>
-
-<section id="fourD">
-<div class="card" id="prediction">
-<h2>Next Draw Candidate Prediction</h2>
-<p class="small" id="dataInfo"></p>
-<div class="grid">
-<div><label>Prediction mode</label><select id="mode"><option value="combined">Combined Smart</option><option value="method">Your Method Only</option><option value="smart">Smart Only</option></select></div>
-<div><label>Code mode</label><select id="code"><option value="all">All Codes Combined</option><option value="platinum">Platinum Code 2015</option><option value="reflection">Reflection Code</option><option value="code2024">Code 2024</option><option value="samegroup">Same Group Code</option></select></div>
-<div><label>Trigger number, blank means auto repeat scan</label><input id="trigger" maxlength="4" inputmode="numeric" placeholder="Auto"></div>
-</div>
-<button class="primary" id="generate">Generate Candidate From Past Results</button>
-<h3>Auto Repeat Triggers, Latest 9 Draws</h3>
-<p class="small">Family means same 4 digits in any order. Tap a trigger to run only that trigger. Clear the trigger box and generate again for auto mode.</p>
-<div id="triggers"></div>
-<h3>Top Candidate Families</h3>
-<div class="candidates" id="candidates"></div>
-<h3>Flash Rows For First Trigger</h3>
-<div style="overflow:auto"><table><thead><tr><th>Row</th><th>Flash number</th><th>Priority</th><th>Past 27 count</th><th>Arrangements</th><th>Action</th></tr></thead><tbody id="flashRows"></tbody></table></div>
-<h3>Permutation Viewer</h3><div id="permutations" class="small"></div>
-</div>
-
-<div class="card" id="results"><h2>Latest Real Results</h2><div id="resultCards"></div></div>
-
-<div class="card" id="search">
-<h2>Search Past 27 Draws</h2>
-<div class="grid2"><div><label>Search 4D number</label><input id="searchInput" maxlength="4" inputmode="numeric" value="2306"></div><div><label>&nbsp;</label><button class="primary" id="searchBtn" style="margin-top:0">Search</button></div></div>
-<div id="searchResult" class="small" style="margin-top:12px"></div>
-<h3>Digit Hot and Cold, Past 27 Draws</h3><div id="digitStats"></div>
-</div>
-</section>
-
-<section id="lifeSection" class="hidden">
-<div class="card">
-<h2>Magnum Life Analysis</h2>
-<p class="small">Player picks only <strong>8 numbers from 01 to 36</strong>. Magnum system gives 8 winning numbers plus 2 bonus numbers. Bonus is not chosen by player, so prediction output is 8 numbers only. Data: latest 27 draws, latest 20 Dec 2026.</p>
-<h3>Latest Result, 20 Dec 2026</h3><div id="lifeResult"></div>
-<h3>Ranked Candidate Sets For Next Draw</h3><div class="candidates" id="lifeSets"></div>
-<h3>Number Heat Grid 1 to 36</h3>
-<p class="small">Red is hot in past 27 draws, yellow is overdue, blue is cold. Tap to select your 8 numbers for checker.</p>
-<div class="heat" id="heatGrid"></div>
-<h3>Result Checker Against Latest Draw</h3>
-<p class="small" id="checkerInfo"></p>
-<button class="primary" id="checkLife">Check My 8 Numbers</button>
-<div id="lifeCheckResult" style="margin-top:12px"></div>
-</div>
-</section>
-
-<div class="card" id="backtest">
-<h2>Backtest, Walk Forward</h2>
-<p class="small">For each test draw, system uses only draws before that draw: repeat scan latest 9, flash main rows, rank candidate families, then check the test draw. Sample is small because data file currently has 27 draws. More history will make this more reliable.</p>
-<div id="backtestResult"></div>
-<h3>Coverage Calculator</h3>
-<div class="grid">
-<div><label>Arrangements count</label><input id="covArr" type="number" value="24" min="1" max="500"></div>
-<div><label>Tracking draws</label><input id="covDraws" type="number" value="9" min="1" max="30"></div>
-<div><label>Prize type</label><select id="covPrize"><option value="3">Top 3 only</option><option value="23" selected>Any prize, 23 numbers</option></select></div>
-</div>
-<button class="primary" id="covBtn">Calculate Theoretical Chance</button>
-<p id="covResult" style="font-weight:900"></p>
-</div>
-</main>
+<section class="card"><h2>Prediction rules</h2><div class="rules">
+<div class="rule">Exact four-digit numbers: <b>0000–9999</b></div><div class="rule">Digit order matters</div>
+<div class="rule">10 unique predictions per operator</div><div class="rule">No permutations or rearrangements</div>
+<div class="rule">No duplicate numbers in Top 10</div><div class="rule">Only exact straight matches count</div></div></section>
+<section class="card"><h2>Top 10 straight predictions</h2><div class="tabs" id="tabs"><button class="active" data-op="Magnum 4D">Magnum 4D</button><button data-op="Sports Toto">Sports Toto</button><button data-op="Da Ma Cai">Da Ma Cai</button></div>
+<p class="muted">Enter 10 unique four-digit numbers in ranking order. Leading zeros are preserved.</p><div class="nums" id="nums"></div>
+<div class="actions"><button class="primary" id="save">Save predictions</button><button id="clear">Clear operator</button></div><p id="saveMsg" aria-live="polite"></p></section>
+<section class="card"><h2>Check actual result</h2><div class="formgrid">
+<div><label for="op">Operator</label><select id="op"><option>Magnum 4D</option><option>Sports Toto</option><option>Da Ma Cai</option></select></div>
+<div><label for="date">Draw date</label><input type="date" id="date"></div>
+<div><label for="actual">Actual winning number</label><input id="actual" inputmode="numeric" maxlength="4" placeholder="e.g. 1399"></div>
+<div style="display:flex;align-items:end"><button class="primary" id="check" style="width:100%">Check exact match</button></div></div>
+<p id="resultMsg" aria-live="polite"></p><div id="resultDetail"></div></section>
+<section class="card"><h2>Match history</h2><p class="muted">Saved locally in this browser on this device.</p><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Operator</th><th>Actual</th><th>Exact match</th></tr></thead><tbody id="history"><tr><td colspan="4">No results checked yet.</td></tr></tbody></table></div>
+<div class="actions"><button id="csv">Export CSV</button><button id="clearHistory">Clear history</button></div></section>
+<section class="card"><h2>Exact-match example</h2><p>Prediction <b>1399</b> matches only actual result <b>1399</b>. Results 9913, 1939 or 9193 do not match. The system never generates permutations.</p><p class="muted">This is a manual HTML prototype. It does not yet collect official results or generate statistical predictions automatically. Lottery results are random; predictions are not guarantees.</p></section>
+<footer>4D Intelligence · Straight-number prototype</footer></main>
 <script>
-let DATA = {"magnum":{"game":"magnum","label":"Magnum 4D","midPrizeLabel":"Special","country":"Malaysia","updated":"2026-12-23","latestDrawNo":"465/26","drawCount":27,"draws":[{"date":"2026-12-20","top":["2306","0577","0242"],"special":["7184","7704","6654","1798","7931","5800","3078","0210","4391","2451"],"consolation":["2834","1265","0281","6503","2214","5884","9010","9190","0218","3937"]},{"date":"2026-12-19","top":["3400","7170","2502"],"special":["2427","6186","7614","4124","6244","3093","0980","6735","9406","9727"],"consolation":["7240","1469","2523","3884","7803","7649","4360","0479","6173","9530"]},{"date":"2026-12-16","top":["3669","0663","5727"],"special":["3478","2611","7164","5855","4472","0804","2935","0867","4918","0076"],"consolation":["7150","2035","6620","7804","3782","9566","8592","6046","0920","7611"]},{"date":"2026-12-13","top":["4508","7168","7270"],"special":["4953","3966","6870","2314","4356","9428","1709","3119","2050","5823"],"consolation":["0332","3815","9826","2920","7417","5255","4573","8627","7927","0915"]},{"date":"2026-12-12","top":["1345","9485","9821"],"special":["6474","9507","0996","8465","4737","9934","6148","0635","9310","6635"],"consolation":["8750","9160","8560","5859","8412","0216","2971","2338","7601","8340"]},{"date":"2026-12-09","top":["3400","6190","4815"],"special":["8892","8078","4013","8121","6302","6916","8166","8108","4771","9434"],"consolation":["3406","1244","5221","5445","1101","1305","8678","0983","3524","6178"]},{"date":"2026-12-06","top":["3663","6414","7355"],"special":["3268","2136","4647","6611","7494","0808","3131","6756","7498","9726"],"consolation":["1344","4559","3727","9855","3153","0385","8221","0340","0764","3119"]},{"date":"2026-12-05","top":["9489","7538","6418"],"special":["9107","5557","1048","5742","9541","5392","5033","9245","3773","6961"],"consolation":["6231","0407","1255","2343","0097","7015","1992","3935","9914","6728"]},{"date":"2026-12-02","top":["2246","3573","2229"],"special":["1285","3973","2360","1596","7826","4839","9519","6478","4134","9067"],"consolation":["9411","8515","0245","0822","1394","1319","3051","1421","1875","1794"]},{"date":"2026-11-29","top":["5856","4672","6463"],"special":["5046","8550","3185","3409","3720","5405","1240","7145","9134","4761"],"consolation":["5688","0650","3305","9750","6253","6609","7356","8058","0864","7160"]},{"date":"2026-11-28","top":["4113","7109","0434"],"special":["0177","4970","4337","8102","7094","3026","2281","3292","0462","6771"],"consolation":["7172","3187","3414","5153","8914","1601","1379","3198","4970","4555"]},{"date":"2026-11-25","top":["8621","3062","5200"],"special":["5156","2786","5056","2253","6391","1641","9007","3129","9556","8247"],"consolation":["0243","2511","0444","8230","6183","9480","0560","7256","9384","4967"]},{"date":"2026-11-22","top":["3661","3226","7490"],"special":["9442","5449","2818","8474","1273","4542","0018","8936","4243","8842"],"consolation":["4143","0832","9761","5462","0815","8663","2768","9751","3561","6982"]},{"date":"2026-11-21","top":["5117","2167","3148"],"special":["9284","9215","9569","8137","3182","3764","2341","6506","8792","6384"],"consolation":["6289","1555","7755","2278","0083","2875","9247","3687","8568","8967"]},{"date":"2026-11-18","top":["0630","3507","6174"],"special":["9461","9260","5823","7833","9233","1898","9886","9242","5752","4307"],"consolation":["4197","7440","0533","6154","9708","7318","4997","0765","4237","0902"]},{"date":"2026-11-15","top":["1678","6777","7811"],"special":["3938","1686","8048","2460","5943","6049","1424","2499","8211","9575"],"consolation":["1558","4206","5233","5327","4554","8621","6474","3701","7146","0390"]},{"date":"2026-11-14","top":["3916","2638","7263"],"special":["4900","2050","3013","3625","0933","0620","5384","8558","5147","5787"],"consolation":["7866","1175","9473","8320","7196","8163","8356","3940","0917","9818"]},{"date":"2026-11-11","top":["6466","4062","8372"],"special":["4677","7964","9666","4233","3408","5377","8053","1582","0923","8912"],"consolation":["2336","7818","0371","1756","7512","7372","4249","8189","4468","5645"]},{"date":"2026-11-08","top":["0037","1022","8587"],"special":["2965","7746","7173","8516","3341","4165","5660","5054","8204","1323"],"consolation":["5742","5347","4770","8854","2116","2005","7435","1168","0762","4153"]},{"date":"2026-11-07","top":["4532","0342","1156"],"special":["0190","1521","7864","4774","4418","7209","7898","9045","5661","2084"],"consolation":["4661","6246","1560","0804","4258","3391","0578","3411","3335","1145"]},{"date":"2026-11-04","top":["1588","2307","6929"],"special":["0215","6479","5583","4580","2038","4464","7166","1891","8054","0798"],"consolation":["8562","4320","1725","1824","4042","7029","1902","7313","2695","5719"]},{"date":"2026-11-01","top":["5060","8133","3762"],"special":["2277","1033","5512","7365","1222","9428","8732","7190","4318","3175"],"consolation":["0992","4061","1618","9671","8721","7652","6848","9686","0781","0766"]},{"date":"2026-10-31","top":["5240","4717","5458"],"special":["6550","6845","5957","0855","6119","2734","3049","7975","3229","8835"],"consolation":["0620","2172","4289","5925","0202","0292","8614","4274","4331","5446"]},{"date":"2026-10-28","top":["8243","9987","2051"],"special":["7092","1947","8380","2148","3797","1890","2014","6959","7338","0416"],"consolation":["8799","1740","8595","7278","5184","8324","2912","7630","9153","6598"]},{"date":"2026-10-25","top":["3719","0831","5411"],"special":["6681","1307","8196","2921","1414","8363","7921","2457","7463","6998"],"consolation":["7995","4231","8389","0037","0729","0385","2441","1307","3893","2903"]},{"date":"2026-10-24","top":["0434","5523","4685"],"special":["6671","0235","7827","8246","8718","7902","7261","8080","0158","2290"],"consolation":["9207","4402","3682","6779","4203","4166","6824","6202","1680","3534"]},{"date":"2026-10-21","top":["8450","6537","8694"],"special":["9268","8895","4036","6414","1134","8247","7901","9821","1580","1679"],"consolation":["8624","9694","8518","0876","4856","4613","7611","6925","2338","8273"]}]},"toto":{"game":"toto","label":"Sports Toto 4D","midPrizeLabel":"Special","country":"Malaysia","updated":"2026-12-23","latestDrawNo":"6228/26","drawCount":27,"draws":[{"date":"2026-12-20","top":["6462","4623","0879"],"special":["1250","7499","6511","5788","9639","4794","6578","6798","8490","1550"],"consolation":["6495","5813","1167","4746","1508","0071","9832","4859","0528","1486"]},{"date":"2026-12-19","top":["4524","3413","2191"],"special":["6582","1067","0965","1065","6380","2410","0585","3381","7044","4224"],"consolation":["3330","5064","8628","9467","3807","5540","8783","1908","4611","7862"]},{"date":"2026-12-16","top":["8042","8812","8626"],"special":["6034","8267","9860","6040","2198","3121","0628","7680","5624","9770"],"consolation":["9965","1749","8389","4147","2852","3741","9300","4907","7785","3100"]},{"date":"2026-12-13","top":["0198","3890","0031"],"special":["6685","0725","4561","5517","1120","8672","6972","6286","4919","7973"],"consolation":["5026","5026","3564","7433","1296","4224","5506","5012","2423","3381"]},{"date":"2026-12-12","top":["7859","8309","1743"],"special":["6043","4248","8109","4948","6850","5565","3026","4573","1243","1883"],"consolation":["3442","2574","5946","3176","8136","3754","3177","6553","0009","0362"]},{"date":"2026-12-09","top":["7256","9675","0997"],"special":["1102","5842","2877","7334","1711","7363","4626","6431","6711","9164"],"consolation":["8524","4129","9866","0261","4978","8579","3582","9672","3813","0778"]},{"date":"2026-12-06","top":["5537","4862","7722"],"special":["8335","9445","2309","2879","2878","4373","8198","4950","1168","8934"],"consolation":["6337","2066","1972","6382","5599","0345","1586","1289","2855","8774"]},{"date":"2026-12-05","top":["3200","7392","1969"],"special":["5062","0491","8106","5009","7541","0769","8550","7174","1142","4193"],"consolation":["3973","5832","9321","2283","3960","0885","8576","1541","2787","0966"]},{"date":"2026-12-02","top":["3768","6120","2249"],"special":["8135","1226","2620","2104","9396","8781","5258","7855","1031","4643"],"consolation":["8834","5242","8510","9157","3316","3988","7041","9530","0197","9041"]},{"date":"2026-11-29","top":["6126","2131","3267"],"special":["1587","3955","3531","3935","8213","4368","3301","9160","8637","5144"],"consolation":["0640","0828","7975","7483","2516","8151","1649","0044","7848","2872"]},{"date":"2026-11-28","top":["9620","3280","3454"],"special":["5100","1489","2962","1645","2218","5149","4739","9520","4723","3499"],"consolation":["7186","2206","4058","8014","9633","0067","9192","9136","9140","0849"]},{"date":"2026-11-25","top":["0569","6417","1295"],"special":["5372","8287","5531","0987","1362","5415","8992","7703","8617","4945"],"consolation":["7811","7822","4042","8286","3936","4786","3295","8086","1942","0402"]},{"date":"2026-11-22","top":["0637","4369","8497"],"special":["5464","9434","3400","4784","1505","6640","0219","7819","4612","1955"],"consolation":["6850","9418","1740","3237","2369","7509","6402","8487","5270","4321"]},{"date":"2026-11-21","top":["0725","5902","0557"],"special":["6141","8056","4484","2234","0179","7573","5045","7585","9280","7473"],"consolation":["5660","5199","7921","0296","9615","0696","8765","5507","2251","4014"]},{"date":"2026-11-18","top":["0213","4770","8756"],"special":["1920","0174","2629","4394","8934","6485","4287","1268","6786","7532"],"consolation":["5182","6996","7931","6148","9350","5960","5757","0680","8088","5648"]},{"date":"2026-11-15","top":["0325","3616","6698"],"special":["2423","7914","5551","3498","6036","6401","6744","4855","6140","2856"],"consolation":["5420","3806","0455","5177","0988","7546","6022","6034","1903","7939"]},{"date":"2026-11-14","top":["9390","7250","6846"],"special":["1397","3853","2280","7984","1291","2831","8698","7416","9793","3398"],"consolation":["1860","6101","8648","3795","0915","7279","6449","3423","9943","1809"]},{"date":"2026-11-11","top":["0297","1782","7704"],"special":["5974","9194","1335","5804","2383","2813","2035","2179","0921","2236"],"consolation":["7971","5879","3773","7254","6168","5358","1504","8846","9821","0528"]},{"date":"2026-11-08","top":["7328","9603","0656"],"special":["2301","9993","4767","1118","7465","2496","1353","0487","2407","4616"],"consolation":["6450","9413","0215","3957","9885","9366","8445","9575","0606","6450"]},{"date":"2026-11-07","top":["8572","9539","1251"],"special":["8134","7171","4173","1638","3322","0210","2809","9853","7358","7393"],"consolation":["3396","4799","9084","1995","9847","9090","7050","6279","7469","6614"]},{"date":"2026-11-04","top":["5833","5984","0356"],"special":["0578","2426","9887","5889","9637","4090","0937","1970","7653","2467"],"consolation":["8791","1469","2452","7951","0245","8645","9592","6185","9805","0959"]},{"date":"2026-11-01","top":["2270","9276","4275"],"special":["8373","6634","7947","7015","7489","2108","5221","0309","8377","8771"],"consolation":["5488","0607","2262","6918","7259","7742","1629","1459","0435","3601"]},{"date":"2026-10-31","top":["0878","2783","1789"],"special":["0435","7053","1635","3550","9285","2560","0877","6833","7607","0946"],"consolation":["8225","7476","5598","3318","3205","0477","4303","4979","9797","8807"]},{"date":"2026-10-28","top":["7986","3692","4564"],"special":["6545","1829","3897","0604","5024","6533","7194","7866","1136","8418"],"consolation":["8841","0261","7817","2494","8186","4519","4489","4877","8658","2277"]},{"date":"2026-10-25","top":["6298","6271","0637"],"special":["2951","6575","5702","6043","8070","3745","2554","3975","2144","1288"],"consolation":["9469","1416","8652","0536","9004","6137","2909","1576","6487","6546"]},{"date":"2026-10-24","top":["7820","2922","4546"],"special":["8578","7189","8840","5033","3103","9138","3071","3644","8124","9697"],"consolation":["8738","5486","9089","0259","8877","1455","8255","4682","8882","5456"]},{"date":"2026-10-21","top":["5915","4831","4246"],"special":["2268","3947","6422","7634","8115","2187","5458","4409","8760","8606"],"consolation":["3334","2149","6677","5627","4689","8705","0963","6181","2926","9518"]}]},"damacai":{"game":"damacai","label":"Da Ma Cai 1+3D","midPrizeLabel":"Starter","country":"Malaysia","updated":"2026-12-23","latestDrawNo":"6175/26","drawCount":27,"draws":[{"date":"2026-12-20","top":["1729","2408","8813"],"special":["6344","0528","9151","3806","9022","7314","9850","8724","4488","2975"],"consolation":["2016","5286","1035","2863","2908","1075","8345","0781","9137","1210"]},{"date":"2026-12-19","top":["8767","5269","5272"],"special":["6338","6555","2290","3230","6862","8914","0943","0834","3457","2261"],"consolation":["0432","9115","0720","0540","1456","6606","3213","6425","5609","5779"]},{"date":"2026-12-16","top":["9170","3354","1428"],"special":["3283","6636","1628","7599","5697","1251","6587","7284","6506","2207"],"consolation":["5838","9806","1027","6924","8298","6221","1630","6919","5298","0713"]},{"date":"2026-12-13","top":["3573","8470","9633"],"special":["2071","4884","8702","8658","7790","8139","6704","1305","2211","8497"],"consolation":["7955","2839","1340","4442","6122","7000","1197","1805","4416","7858"]},{"date":"2026-12-12","top":["5850","7192","5464"],"special":["3703","0157","6056","3978","2896","9994","8664","2880","6508","9738"],"consolation":["8869","4256","2733","6406","8772","9707","6728","8387","2881","9155"]},{"date":"2026-12-09","top":["2857","9069","2511"],"special":["2869","1021","2901","5086","5213","6343","8944","2968","5869","2851"],"consolation":["7823","8537","0154","7208","8758","8397","0035","2476","1269","3783"]},{"date":"2026-12-06","top":["8985","0756","7581"],"special":["3304","1178","0446","9335","1413","5557","1221","4211","7347","1341"],"consolation":["1834","9791","5009","2115","1142","3447","5752","2758","9684","7468"]},{"date":"2026-12-05","top":["9553","6908","7624"],"special":["0060","6574","3485","3277","9131","9456","0217","7758","8061","4680"],"consolation":["7519","8530","1349","7560","6559","1286","0238","5702","0042","0466"]},{"date":"2026-12-02","top":["7392","3250","4070"],"special":["2479","3700","6389","4583","1493","8933","4873","1930","7743","4507"],"consolation":["5410","5308","7521","8239","7324","9427","2233","0011","0016","7107"]},{"date":"2026-11-29","top":["6780","7155","4596"],"special":["3327","5909","2583","1165","1836","9593","6872","8415","1754","8710"],"consolation":["2337","4481","4687","7530","2085","1928","4917","2870","6910","9394"]},{"date":"2026-11-28","top":["9934","9675","2140"],"special":["8527","2155","5333","4928","4814","5780","2540","7109","0653","8119"],"consolation":["4755","7186","2016","5508","7904","6723","7049","9919","2108","5686"]},{"date":"2026-11-25","top":["1631","4068","7087"],"special":["9212","9430","5416","3713","3218","9381","9323","6234","3934","5712"],"consolation":["4638","0675","2720","4288","7053","6682","7983","4337","7154","2008"]},{"date":"2026-11-22","top":["8012","9381","9818"],"special":["0631","1958","7310","4154","9918","8471","3242","0680","8016","9210"],"consolation":["4441","8219","7732","7801","4564","3937","0035","5109","0270","9529"]},{"date":"2026-11-21","top":["8785","1759","1792"],"special":["8793","2547","3823","3294","9546","3770","1521","3335","8585","9972"],"consolation":["1031","7138","0926","3937","3059","0410","9155","1383","0887","7263"]},{"date":"2026-11-18","top":["7103","1201","7431"],"special":["3306","8679","6250","2160","4971","6118","9226","1689","2643","9279"],"consolation":["3457","9139","9547","2609","4078","0555","1460","1504","3526","5079"]},{"date":"2026-11-15","top":["8082","5490","0023"],"special":["7580","2230","6017","1445","5830","1533","1543","1007","3270","3560"],"consolation":["4839","1461","5776","6075","6260","4496","1617","5201","6294","1157"]},{"date":"2026-11-14","top":["0899","0514","0010"],"special":["7285","2168","3646","1291","7594","8719","9353","2718","6196","5978"],"consolation":["6721","1406","5213","0243","1040","5789","7819","3920","6396","5435"]},{"date":"2026-11-11","top":["0938","7244","3962"],"special":["1416","3672","1573","3893","6645","7881","0007","1565","6569","2732"],"consolation":["1795","7804","6454","7633","9321","1731","8072","0241","7122","6978"]},{"date":"2026-11-08","top":["7663","4916","9390"],"special":["5052","3414","8221","6705","0636","7562","2352","6800","1349","4855"],"consolation":["5693","5047","6563","1780","0466","2185","9328","3748","9487","7400"]},{"date":"2026-11-07","top":["6236","8906","0614"],"special":["4680","1501","8748","7184","0606","2310","9771","3973","0635","7223"],"consolation":["0749","5683","2950","2932","6964","6310","0203","4265","8458","4120"]},{"date":"2026-11-04","top":["2734","7119","0579"],"special":["7505","5422","8799","2756","5584","6489","1240","1423","2970","1740"],"consolation":["5306","2349","3733","4470","1756","4844","7671","1460","9103","5614"]},{"date":"2026-11-01","top":["4863","0700","5201"],"special":["3624","4209","7907","3821","8827","5526","0283","6100","2680","0155"],"consolation":["8120","4549","2482","4869","3951","8779","6948","3657","0776","2185"]},{"date":"2026-10-31","top":["5378","9967","5184"],"special":["5539","0905","0372","2298","2302","1147","0644","3151","7393","3760"],"consolation":["7789","7580","3109","8650","3148","7561","4070","1179","5958","7349"]},{"date":"2026-10-28","top":["2694","6382","3450"],"special":["9734","7257","5042","1252","9108","8339","8614","9088","9886","6365"],"consolation":["1488","9732","1544","0862","6598","4289","8227","5147","3811","8100"]},{"date":"2026-10-25","top":["2963","8780","4243"],"special":["2664","1808","4310","2939","9404","9677","7962","8775","5530","8986"],"consolation":["9681","6249","4801","4987","7995","3780","3671","8682","5460","0765"]},{"date":"2026-10-24","top":["9250","5348","2726"],"special":["1682","8820","4541","9901","4674","1371","4658","5047","2344","3393"],"consolation":["3520","4937","9848","2374","6200","3144","0530","4050","2328","8969"]},{"date":"2026-10-21","top":["3145","4268","4566"],"special":["9876","7703","2252","2007","5891","7332","1781","8089","0758","1659"],"consolation":["6999","7189","8782","8055","3514","1088","0602","8667","0514","9190"]}]},"life":{"game":"magnum-life","label":"Magnum Life","country":"Malaysia","updated":"2026-12-23","latestDrawNo":"465/26","drawCount":27,"draws":[{"date":"2026-12-20","winning":[2,8,9,18,21,25,30,31],"bonus":[26,27]},{"date":"2026-12-19","winning":[5,8,13,21,22,26,28,35],"bonus":[4,11]},{"date":"2026-12-16","winning":[1,6,8,15,29,30,34,36],"bonus":[20,28]},{"date":"2026-12-13","winning":[2,5,9,14,19,26,28,33],"bonus":[3,18]},{"date":"2026-12-12","winning":[1,3,4,5,7,12,23,29],"bonus":[9,19]},{"date":"2026-12-09","winning":[1,2,3,9,14,15,22,24],"bonus":[20,31]},{"date":"2026-12-06","winning":[1,2,7,15,16,24,26,32],"bonus":[14,27]},{"date":"2026-12-05","winning":[1,9,10,12,14,19,23,29],"bonus":[5,35]},{"date":"2026-12-02","winning":[4,5,12,13,14,17,18,20],"bonus":[23,29]},{"date":"2026-11-29","winning":[2,3,6,10,17,26,28,33],"bonus":[1,15]},{"date":"2026-11-28","winning":[1,11,19,21,23,26,31,34],"bonus":[30,32]},{"date":"2026-11-25","winning":[5,11,19,21,22,32,33,34],"bonus":[7,10]},{"date":"2026-11-22","winning":[5,7,8,11,14,29,34,36],"bonus":[12,15]},{"date":"2026-11-21","winning":[12,17,21,22,25,29,30,35],"bonus":[15,27]},{"date":"2026-11-18","winning":[11,12,19,21,23,24,32,34],"bonus":[18,28]},{"date":"2026-11-15","winning":[6,13,15,27,29,32,33,35],"bonus":[16,24]},{"date":"2026-11-14","winning":[1,6,9,10,16,19,29,31],"bonus":[21,23]},{"date":"2026-11-11","winning":[2,4,6,13,15,18,21,33],"bonus":[19,26]},{"date":"2026-11-08","winning":[1,4,7,18,21,27,30,31],"bonus":[15,33]},{"date":"2026-11-07","winning":[3,4,12,14,16,17,22,28],"bonus":[21,30]},{"date":"2026-11-04","winning":[3,5,7,10,13,14,25,32],"bonus":[4,11]},{"date":"2026-11-01","winning":[6,8,16,17,26,27,29,32],"bonus":[3,20]},{"date":"2026-10-31","winning":[1,12,13,14,19,25,28,36],"bonus":[7,21]},{"date":"2026-10-28","winning":[2,5,6,11,13,15,17,27],"bonus":[29,31]},{"date":"2026-10-27","winning":[1,3,14,19,20,21,24,30],"bonus":[2,35]},{"date":"2026-10-25","winning":[3,4,7,14,18,19,22,36],"bonus":[11,34]},{"date":"2026-10-24","winning":[6,11,12,14,22,27,28,32],"bonus":[5,26]}]}};
-let game = 'magnum';
-const $ = id => document.getElementById(id);
-const fam = n => n.split('').sort().join('');
-const mod10 = n => ((n % 10) + 10) % 10;
-const shiftNum = (num,s) => num.split('').map(d => mod10(+d + s)).join('');
-const reflectNum = (num,k) => num.split('').map(d => mod10(k - (+d))).join('');
-function draws(){ return DATA[game].draws; }
-function entries(d){
-  return [
-    ...d.top.map((n,i)=>({n:n,label:['1st','2nd','3rd'][i],cls:'top3'})),
-    ...d.special.map(n=>({n:n,label:DATA[game].midPrizeLabel,cls:'mid'})),
-    ...d.consolation.map(n=>({n:n,label:'Consolation',cls:'con'}))
-  ];
-}
-function permutations(num){
-  const out = new Set();
-  function go(p,rest){ if(!rest.length){ out.add(p); return; } for(let i=0;i<rest.length;i++) go(p+rest[i], rest.slice(0,i).concat(rest.slice(i+1))); }
-  go('', num.split('')); return [...out].sort();
-}
-function chance(arr,prizes,drawCount){ const p = Math.min(1, arr * prizes / 10000); return (1 - Math.pow(1-p, drawCount)) * 100; }
-function flashRows(trigger,code){
-  if(code==='platinum') return [['A',shiftNum(trigger,7),'Option'],['B',shiftNum(trigger,3),'Main'],['C',shiftNum(trigger,1),'Main'],['D',shiftNum(trigger,-1),'Medium'],['E',trigger,'Original'],['F',shiftNum(trigger,2),'Option'],['G',shiftNum(trigger,8),'Option']];
-  if(code==='reflection'){
-    const ks = game==='damacai' ? [9,0,1,2,3] : [8,9,0,1,2];
-    const rows = 'ABCDE'.split('').map((r,i)=>[r,reflectNum(trigger,ks[i]),(i===1||i===2)?'Main':'Medium']);
-    rows.push(['F',trigger,'Original']); return rows;
-  }
-  if(code==='code2024'){ const ks=[4,6,3,2,1,8,7,5,0,9]; return 'ABCDEFGHIJ'.split('').map((r,i)=>[r,reflectNum(trigger,ks[i]),i<5?'Main':'Option']); }
-  return 'ABCDEFGHIJ'.split('').map((r,i)=>[r,shiftNum(trigger,i),(i===4||i===5)?'Main':'Option']);
-}
-function familyStats(drawList){
-  const map = new Map();
-  drawList.forEach((d,i)=>{
-    entries(d).forEach(e=>{
-      const f = fam(e.n);
-      if(!map.has(f)) map.set(f,{family:f,count9:0,count27:0,lastIndex:i,examples:[]});
-      const s = map.get(f);
-      s.count27++; if(i<9) s.count9++;
-      if(i<s.lastIndex) s.lastIndex=i;
-      if(s.examples.length<4) s.examples.push({date:d.date,n:e.n,label:e.label});
-    });
-  });
-  return map;
-}
-function triggerList(stats){
-  return [...stats.values()].filter(s=>s.count9>=2)
-    .sort((a,b)=> b.count9-a.count9 || b.count27-a.count27 || a.lastIndex-b.lastIndex)
-    .map(s=>({trigger:s.examples[0].n,family:s.family,count9:s.count9,count27:s.count27,lastIndex:s.lastIndex,examples:s.examples}));
-}
-function digitFreq(){
-  const c = Array(10).fill(0);
-  draws().forEach(d=>entries(d).forEach(e=>e.n.split('').forEach(ch=>c[+ch]++)));
-  return c;
-}
-function priorityPoints(p){ return p==='Main'?18 : p==='Medium'?14 : p==='Option'?10 : 8; }
-function buildCandidates(triggerObjs, codeSel, stats){
-  const codes = codeSel==='all' ? ['platinum','reflection','code2024','samegroup'] : [codeSel];
-  const map = new Map();
-  triggerObjs.forEach(t=>{
-    codes.forEach(code=>{
-      flashRows(t.trigger,code).forEach(row=>{
-        const f = fam(row[1]);
-        if(!map.has(f)) map.set(f,{family:f,flash:row[1],bestPriority:0,codes:new Set(),triggers:new Set(),sources:[],triggerStrength:0});
-        const c = map.get(f);
-        const pp = priorityPoints(row[2]);
-        if(pp>c.bestPriority){ c.bestPriority=pp; c.flash=row[1]; }
-        c.codes.add(code); c.triggers.add(t.trigger);
-        c.triggerStrength = Math.max(c.triggerStrength, t.count9 || 2);
-        if(c.sources.length<5) c.sources.push(t.trigger+' '+code+' Row '+row[0]);
-      });
-    });
-  });
-  const df = digitFreq(); const dMin=Math.min(...df), dMax=Math.max(...df);
-  return [...map.values()].map(c=>{
-    const st = stats.get(c.family);
-    const past27 = st ? st.count27 : 0;
-    const gap = st ? st.lastIndex : 27;
-    const freshness = past27===0?10 : past27===1?8 : past27===2?6 : past27===3?3 : 0;
-    const method = c.bestPriority + Math.min(16,c.codes.size*4) + Math.min(9,c.triggerStrength*3) + freshness;
-    const digits = c.flash.split('').map(Number);
-    const avgFreq = digits.reduce((a,d)=>a+df[d],0)/4;
-    const digitScore = dMax>dMin ? (avgFreq-dMin)/(dMax-dMin)*15 : 7;
-    const gapScore = Math.min(gap,18)/18*12;
-    const unique = new Set(digits).size;
-    const uniqueScore = unique===4?5 : unique===3?2 : 0;
-    const combined = ['05','16','27','38','49'].some(p=>digits.includes(+p[0]) && digits.includes(+p[1]));
-    const sum = digits.reduce((a,b)=>a+b,0);
-    const smart = digitScore + gapScore + uniqueScore + (combined?4:0) + (sum>=14&&sum<=22?4:2);
-    const mode = $('mode').value;
-    let total;
-    if(mode==='method') total = method/53*100;
-    else if(mode==='smart') total = smart/40*100;
-    else total = method/53*60 + smart/40*40;
-    return {...c,method:Math.round(method),smart:Math.round(smart),total:Math.round(total),past27:past27,gap:gap,arr:permutations(c.flash).length,unique:unique===4,combined:combined};
-  }).sort((a,b)=>b.total-a.total);
-}
-function chip(n,cls){ return '<span class="chip '+(cls||'')+'">'+n+'</span>'; }
-function showPerm(num){
-  const p = permutations(num);
-  $('permutations').innerHTML = '<strong>'+num+' family '+fam(num)+', '+p.length+' arrangements:</strong><br>' + p.map(n=>chip(n,'mid')).join('');
-}
-function renderPrediction(){
-  const stats = familyStats(draws());
-  const triggers = triggerList(stats);
-  $('dataInfo').innerHTML = '<strong>'+DATA[game].label+'</strong> · '+draws().length+' draws · '+draws()[draws().length-1].date+' to '+draws()[0].date+' · latest top 3: <strong>'+draws()[0].top.join(' · ')+'</strong>';
-  $('triggers').innerHTML = triggers.slice(0,8).map(t=>
-    '<button class="triggerBtn" onclick="useTrigger(\''+t.trigger+'\')"><b>'+t.trigger+'</b><br><span class="small">Family '+t.family+' · repeat 9 draws: '+t.count9+' · past 27: '+t.count27+'<br>'+t.examples.map(e=>e.date+' '+e.n+' '+e.label).join('<br>')+'</span></button>'
-  ).join('');
-  const manual = $('trigger').value.trim();
-  const useTriggers = manual.length===4 ? [{trigger:manual,family:fam(manual),count9:(stats.get(fam(manual))||{}).count9||0,count27:(stats.get(fam(manual))||{}).count27||0}] : triggers.slice(0,6);
-  const candidates = buildCandidates(useTriggers, $('code').value, stats);
-  $('candidates').innerHTML = candidates.slice(0,6).map((c,i)=>
-    '<div class="candidate '+(i===0?'top':'')+'"><div class="small">Rank '+(i+1)+' · Family '+c.family+'</div><div class="num">'+c.flash+'</div><div class="score">'+c.total+'/100</div>'+
-    '<div class="small">Your Method '+c.method+'/53</div><div class="bar"><i style="width:'+(c.method/53*100)+'%"></i></div>'+
-    '<div class="small">Smart Statistics '+c.smart+'/40</div><div class="bar"><i style="width:'+(c.smart/40*100)+'%"></i></div>'+
-    '<span class="tag gold">'+c.codes.size+' code agreement</span><span class="tag green">'+c.arr+' arrangements</span>'+
-    '<span class="tag">Past 27 count '+c.past27+'</span><span class="tag">'+(c.gap>=27?'Not in past 27':'Last seen '+c.gap+' draws ago')+'</span>'+
-    (c.unique?'<span class="tag">Unique digit</span>':'')+(c.combined?'<span class="tag red">Combined pair</span>':'')+
-    '<p class="small">Source: '+c.sources.join('<br>')+'</p>'+
-    '<p class="small">Top 3 chance next 9 draws: <strong>'+chance(c.arr,3,9).toFixed(1)+'%</strong><br>Any prize chance next 9 draws: <strong>'+chance(c.arr,23,9).toFixed(1)+'%</strong></p></div>'
-  ).join('');
-  const firstTrigger = useTriggers[0].trigger;
-  const flashCode = $('code').value==='all' ? 'platinum' : $('code').value;
-  $('flashRows').innerHTML = flashRows(firstTrigger,flashCode).map(r=>{
-    const st = stats.get(fam(r[1]));
-    return '<tr><td><strong>'+r[0]+'</strong></td><td class="flashnum">'+r[1]+'</td><td>'+r[2]+'</td><td>'+(st?st.count27:0)+'</td><td>'+permutations(r[1]).length+'</td><td><button onclick="showPerm(\''+r[1]+'\')">View</button></td></tr>';
-  }).join('');
-  if(candidates.length) showPerm(candidates[0].flash);
-  renderResults(); renderDigitStats(); renderBacktest();
-}
-function useTrigger(t){ $('trigger').value=t; renderPrediction(); window.scrollTo({top:0,behavior:'smooth'}); }
-function renderResults(){
-  $('resultCards').innerHTML = draws().slice(0,5).map(d=>
-    '<div style="border-top:1px solid #edf0f5;padding:12px 0"><strong>'+d.date+'</strong><div class="small">1st, 2nd, 3rd</div>'+d.top.map(n=>chip(n,'top3')).join('')+
-    '<div class="small">'+DATA[game].midPrizeLabel+'</div>'+d.special.map(n=>chip(n,'mid')).join('')+
-    '<div class="small">Consolation</div>'+d.consolation.map(n=>chip(n,'con')).join('')+'</div>'
-  ).join('');
-}
-function searchNumber(){
-  const q = ($('searchInput').value || '').padStart(4,'0');
-  const hits = [];
-  draws().forEach((d,i)=>entries(d).forEach(e=>{
-    if(e.n===q || fam(e.n)===fam(q)) hits.push({date:d.date,index:i,n:e.n,label:e.label,type:e.n===q?'Direct':'Permutation'});
-  }));
-  $('searchResult').innerHTML = hits.length
-    ? '<strong>'+q+' family '+fam(q)+' found '+hits.length+' times in past '+draws().length+' draws. Last seen '+hits[0].index+' draws ago.</strong><br>' + hits.map(h=>h.date+' · '+h.n+' · '+h.label+' · '+h.type).join('<br>')
-    : '<strong>'+q+' family '+fam(q)+'</strong> not found in past '+draws().length+' draws for '+DATA[game].label+'.';
-}
-function renderDigitStats(){
-  const df = digitFreq();
-  const order = df.map((c,d)=>({d:d,c:c})).sort((a,b)=>b.c-a.c);
-  $('digitStats').innerHTML = '<span class="tag red">Hot digits: '+order.slice(0,3).map(x=>x.d+' ('+x.c+')').join(', ')+'</span>' +
-    '<span class="tag">Cold digits: '+order.slice(-3).map(x=>x.d+' ('+x.c+')').join(', ')+'</span>';
-}
-function renderBacktest(){
-  const ds = draws();
-  let tests=0, hit3Any=0, hit3Top=0, hit6Any=0, baseline=0;
-  for(let t=0;t+9<ds.length;t++){
-    const history = ds.slice(t+1);
-    const stats = familyStats(history);
-    const triggers = triggerList(stats).slice(0,4);
-    if(!triggers.length) continue;
-    const candMap = new Map();
-    triggers.forEach(tr=>{
-      ['platinum','reflection'].forEach(code=>{
-        flashRows(tr.trigger,code).filter(r=>r[2]==='Main'||r[2]==='Medium').forEach(r=>{
-          const f=fam(r[1]); const st=stats.get(f); const past=st?st.count27:0;
-          const fresh=past===0?10:past===1?8:past===2?6:past===3?3:0;
-          const score=priorityPoints(r[2])+fresh+(tr.count9*3);
-          if(!candMap.has(f) || score>candMap.get(f).score) candMap.set(f,{family:f,flash:r[1],score:score,arr:permutations(r[1]).length});
-        });
-      });
-    });
-    const cand=[...candMap.values()].sort((a,b)=>b.score-a.score);
-    const top3=cand.slice(0,3), top6=cand.slice(0,6);
-    const anyFams=new Set(entries(ds[t]).map(e=>fam(e.n)));
-    const topFams=new Set(ds[t].top.map(fam));
-    tests++;
-    if(top3.some(c=>anyFams.has(c.family))) hit3Any++;
-    if(top3.some(c=>topFams.has(c.family))) hit3Top++;
-    if(top6.some(c=>anyFams.has(c.family))) hit6Any++;
-    baseline += Math.min(0.95, top3.reduce((a,c)=>a+c.arr,0)*23/10000);
-  }
-  const pct = x => tests ? (x/tests*100).toFixed(1)+'%' : '-';
-  $('backtestResult').innerHTML = '<div style="overflow:auto"><table><thead><tr><th>Test</th><th>Hit</th><th>Rate</th></tr></thead><tbody>'+
-    '<tr><td>Top 3 candidate families, any prize, next draw</td><td>'+hit3Any+' / '+tests+'</td><td>'+pct(hit3Any)+'</td></tr>'+
-    '<tr><td>Top 3 candidate families, top 3 prize, next draw</td><td>'+hit3Top+' / '+tests+'</td><td>'+pct(hit3Top)+'</td></tr>'+
-    '<tr><td>Top 6 candidate families, any prize, next draw</td><td>'+hit6Any+' / '+tests+'</td><td>'+pct(hit6Any)+'</td></tr>'+
-    '<tr><td>Random baseline approx, top 3 families, any prize</td><td>-</td><td>'+(tests?(baseline/tests*100).toFixed(1)+'%':'-')+'</td></tr>'+
-    '</tbody></table></div><p class="small">Small sample warning: '+tests+' test draws only. Do not judge method from this alone.</p>';
-}
-const pad2 = n => String(n).padStart(2,'0');
-let selectedLife = new Set();
-function lifeStats(){
-  const ds = DATA.life.draws;
-  const rows = [];
-  for(let n=1;n<=36;n++){
-    const freq27 = ds.filter(d=>d.winning.includes(n)).length;
-    const freq9 = ds.slice(0,9).filter(d=>d.winning.includes(n)).length;
-    const bonusFreq = ds.filter(d=>d.bonus.includes(n)).length;
-    let gap = ds.findIndex(d=>d.winning.includes(n)); if(gap<0) gap=27;
-    const score = freq27*4 + freq9*3 + Math.min(gap,15)*1.2 + bonusFreq;
-    rows.push({n:n,freq27:freq27,freq9:freq9,bonusFreq:bonusFreq,gap:gap,score:score});
-  }
-  return rows;
-}
-function lifeSets(){
-  const stats = lifeStats();
-  const usage = {};
-  const sets = [];
-  for(let s=0;s<4;s++){
-    const sorted = [...stats].sort((a,b)=>(b.score-(usage[b.n]||0)*9)-(a.score-(usage[a.n]||0)*9));
-    const pick=[];
-    for(const r of sorted){
-      if(pick.length>=8) break;
-      const odd=pick.filter(x=>x%2===1).length, low=pick.filter(x=>x<=18).length;
-      if(r.n%2===1 && odd>=5) continue;
-      if(r.n%2===0 && pick.length-odd>=5) continue;
-      if(r.n<=18 && low>=5) continue;
-      if(r.n>18 && pick.length-low>=5) continue;
-      pick.push(r.n);
-    }
-    for(const r of sorted){ if(pick.length>=8) break; if(!pick.includes(r.n)) pick.push(r.n); }
-    pick.sort((a,b)=>a-b);
-    pick.forEach(n=>usage[n]=(usage[n]||0)+1);
-    const avg = pick.reduce((a,n)=>a+stats[n-1].score,0)/8;
-    sets.push({pick:pick,score:Math.min(96,Math.round(avg*1.55)),sum:pick.reduce((a,b)=>a+b,0),odd:pick.filter(x=>x%2===1).length});
-  }
-  return sets;
-}
-function renderLife(){
-  const latest = DATA.life.draws[0];
-  $('lifeResult').innerHTML = '<div class="small">Winning numbers</div>' + latest.winning.map(n=>'<span class="ball">'+pad2(n)+'</span>').join('') +
-    '<div class="small" style="margin-top:8px">Bonus numbers, system given</div>' + latest.bonus.map(n=>'<span class="ball bonus">'+pad2(n)+'</span>').join('');
-  $('lifeSets').innerHTML = lifeSets().map((s,i)=>
-    '<div class="candidate '+(i===0?'top':'')+'"><div class="small">Set '+(i+1)+'</div><div class="set">'+s.pick.map(pad2).join(' ')+'</div><div class="score">'+s.score+'/100</div><p class="small">Sum '+s.sum+' · Odd '+s.odd+' / Even '+(8-s.odd)+' · Frequency, recent form and overdue balance.</p></div>'
-  ).join('');
-  const stats = lifeStats();
-  $('heatGrid').innerHTML = stats.map(r=>{
-    const cls = r.freq27>=8 ? 'hot' : r.gap>=7 ? 'overdue' : r.freq27<=3 ? 'cold' : '';
-    return '<button class="'+cls+(selectedLife.has(r.n)?' selected':'')+'" title="Freq '+r.freq27+', gap '+r.gap+'" onclick="toggleLife('+r.n+')">'+pad2(r.n)+'</button>';
-  }).join('');
-  $('checkerInfo').textContent = 'Selected '+selectedLife.size+'/8: ' + [...selectedLife].sort((a,b)=>a-b).map(pad2).join(' ');
-}
-function toggleLife(n){ if(selectedLife.has(n)) selectedLife.delete(n); else if(selectedLife.size<8) selectedLife.add(n); renderLife(); }
-function checkLife(){
-  if(selectedLife.size!==8){ $('lifeCheckResult').innerHTML='<strong>Please select exactly 8 numbers.</strong>'; return; }
-  const latest=DATA.life.draws[0];
-  const main=[...selectedLife].filter(n=>latest.winning.includes(n)).length;
-  const bonus=[...selectedLife].filter(n=>!latest.winning.includes(n)&&latest.bonus.includes(n)).length;
-  let prize='No prize';
-  if(main===8)prize='Grand Prize'; else if(main===7&&bonus>=1)prize='2nd Prize'; else if(main===7)prize='3rd Prize';
-  else if(main===6&&bonus>=1)prize='4th Prize'; else if(main===6)prize='5th Prize'; else if(main===5&&bonus>=1)prize='6th Prize';
-  else if(main===5)prize='7th Prize'; else if(main===4&&bonus>=1)prize='8th Prize';
-  $('lifeCheckResult').innerHTML='<strong>Main match: '+main+'</strong><br><strong>Bonus match: '+bonus+'</strong><br><span class="tag gold">'+prize+'</span>';
-}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active'); game=b.dataset.game;
-  if(game==='life'){ $('fourD').classList.add('hidden'); $('lifeSection').classList.remove('hidden'); renderLife(); $('backtestResult').innerHTML='<p class="small">Backtest section above is for 4D games. Magnum Life uses frequency, gap and balance scoring.</p>'; }
-  else{
-    $('fourD').classList.remove('hidden'); $('lifeSection').classList.add('hidden');
-    $('trigger').value=''; $('searchInput').value=draws()[0].top[0];
-    renderPrediction(); searchNumber();
-  }
-});
-$('generate').onclick=renderPrediction;
-$('mode').onchange=renderPrediction;
-$('code').onchange=renderPrediction;
-$('searchBtn').onclick=searchNumber;
-$('checkLife').onclick=checkLife;
-$('covBtn').onclick=()=>{ $('covResult').textContent='Theoretical chance at least one hit: '+chance(+$('covArr').value,+$('covPrize').value,+$('covDraws').value).toFixed(2)+'%'; };
-renderPrediction(); searchNumber(); renderLife(); $('covBtn').click();
-if(location.protocol.indexOf('http')===0){
-  const files={magnum:'magnum.json',toto:'toto.json',damacai:'damacai.json',life:'magnum-life.json'};
-  Object.keys(files).forEach(k=>{
-    fetch(files[k]).then(r=>r.ok?r.json():null).then(j=>{
-      if(j && j.draws){ DATA[k].draws=j.draws; if(k===game && game!=='life'){ renderPrediction(); searchNumber(); } if(k==='life' && game==='life') renderLife(); }
-    }).catch(()=>{});
-  });
-}
-</script>
-</body>
-</html>
+const ops=["Magnum 4D","Sports Toto","Da Ma Cai"],storeKey="fourDIntelStraightV1";
+let data=JSON.parse(localStorage.getItem(storeKey)||'{"pred":{},"history":[]}'),current=ops[0];
+const valid=n=>/^\d{4}$/.test(n),save=()=>localStorage.setItem(storeKey,JSON.stringify(data));
+function render(){let host=document.getElementById("nums");host.innerHTML="";let a=data.pred[current]||Array(10).fill("");
+for(let i=0;i<10;i++){let row=document.createElement("div");row.className="num";let rank=document.createElement("b");rank.textContent=String(i+1).padStart(2,"0");let inp=document.createElement("input");inp.maxLength=4;inp.inputMode="numeric";inp.placeholder="0000";inp.value=a[i]||"";inp.setAttribute("aria-label","Prediction "+(i+1));inp.oninput=()=>inp.value=inp.value.replace(/\D/g,"").slice(0,4);row.append(rank,inp);host.append(row)}
+document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.op===current));}
+document.getElementById("tabs").onclick=e=>{let b=e.target.closest("button[data-op]");if(b){current=b.dataset.op;render()}};
+document.getElementById("save").onclick=()=>{let a=[...document.querySelectorAll("#nums input")].map(x=>x.value.trim()),m=document.getElementById("saveMsg");
+if(a.some(x=>!valid(x))){m.innerHTML='<span class="bad">Enter exactly 10 valid four-digit numbers.</span>';return}
+if(new Set(a).size!==10){m.innerHTML='<span class="bad">Duplicate numbers found. All 10 must be unique.</span>';return}
+data.pred[current]=a;save();m.innerHTML='<span class="good">Saved 10 straight predictions for '+current+'.</span>'};
+document.getElementById("clear").onclick=()=>{if(confirm("Clear predictions for "+current+"?")){data.pred[current]=Array(10).fill("");save();render();document.getElementById("saveMsg").textContent="Cleared."}};
+function history(){let h=document.getElementById("history");h.innerHTML="";if(!data.history.length){h.innerHTML='<tr><td colspan="4">No results checked yet.</td></tr>';return}
+[...data.history].reverse().forEach(x=>{let tr=document.createElement("tr");[x.date||"—",x.op,x.actual,x.match||"No exact match"].forEach((v,i)=>{let td=document.createElement("td");td.textContent=v;if(i===3&&x.match){td.innerHTML='<span class="pill">';td.firstChild.textContent=x.match}tr.append(td)});h.append(tr)})}
+document.getElementById("actual").oninput=e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);
+document.getElementById("check").onclick=()=>{let op=document.getElementById("op").value,actual=document.getElementById("actual").value.trim(),date=document.getElementById("date").value,msg=document.getElementById("resultMsg"),detail=document.getElementById("resultDetail");detail.innerHTML="";
+if(!valid(actual)){msg.innerHTML='<span class="bad">Enter exactly four digits.</span>';return}
+let a=data.pred[op]||[];if(a.length!==10||a.some(x=>!valid(x))){msg.innerHTML='<span class="bad">Save 10 predictions for '+op+' first.</span>';return}
+let ranks=a.map((n,i)=>n===actual?i+1:null).filter(Boolean),match=ranks.length?"Rank "+ranks.join(", "):"";
+data.history.push({date,op,actual,match});save();history();
+msg.innerHTML=match?'<span class="good">Exact straight match found.</span>':'<span class="bad">No exact straight match.</span>';
+detail.textContent=match?"Matched prediction "+match+".":"No prediction exactly matched "+actual+". Digit rearrangements are not counted.";};
+document.getElementById("csv").onclick=()=>{let rows=[["Date","Operator","Actual","Exact match"],...data.history.map(x=>[x.date,x.op,x.actual,x.match])],csv=rows.map(r=>r.map(v=>'"'+String(v||"").replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="4d-intelligence-history.csv";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("clearHistory").onclick=()=>{if(confirm("Clear all match history?")){data.history=[];save();history();document.getElementById("resultMsg").textContent="History cleared."}};
+render();history();
+</script></body></html>
